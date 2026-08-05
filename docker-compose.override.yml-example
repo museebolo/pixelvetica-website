@@ -1,0 +1,15 @@
+services:
+  nginx:
+    restart: always
+    networks:
+      - caddy-test 
+    labels:
+      caddy: www.pixelvetica.ch
+      caddy.reverse_proxy: "{{upstreams 80}}"
+      caddy.tls: internal
+
+networks:
+  caddy-test:
+    external: true  
+
+# vim: ft=yaml tw=80 et ts=2 st=2 sts=2
