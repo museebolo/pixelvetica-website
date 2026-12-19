@@ -14,7 +14,7 @@ services:
       - ./pixelvetica:/src
 
   nginx:
-    image: nginx:stable-alpine
+    image: nginx:latest
     container_name: pixelvetica-nginx
     depends_on:
       hugo-build:
